@@ -657,10 +657,12 @@ p {
   align-items: center;
 }
 
-.portada__logo {
-  width: clamp(190px, 27vw, 300px);
+/* Solo el escudo como imagen: el nombre va en texto real, para que se vea
+   nítido en cualquier pantalla y acompañe bien al resto de la portada. */
+.portada__escudo {
+  width: clamp(112px, 15vw, 168px);
   height: auto;
-  filter: drop-shadow(0 14px 34px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.5));
   animation: entrarLogo 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
@@ -676,18 +678,77 @@ p {
 }
 
 .portada__antetitulo {
-  margin: 1.6rem 0 0.5rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.24em;
+  margin: 0 0 1.5rem;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid rgba(233, 200, 139, 0.35);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--oro-200);
   font-weight: 600;
 }
 
+/* El título repite la jerarquía del logo: nombre, filete con rombo, subtítulo. */
 .portada__titulo {
+  margin: 1.5rem 0 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.portada__nombre {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2.7rem, 9vw, 5.2rem);
+  font-weight: 700;
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  /* Compensa el espacio que el interletrado agrega después de la última letra */
+  text-indent: 0.16em;
   color: var(--blanco);
-  margin-bottom: 0.7rem;
-  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 3px 26px rgba(0, 0, 0, 0.45);
+}
+
+.portada__sub {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(0.76rem, 2.1vw, 1.12rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+  color: var(--oro-200);
+  max-width: 22ch;
+}
+
+/* Filete dorado con rombo al centro, igual que en el escudo impreso */
+.portada__division {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  width: min(100%, 420px);
+}
+
+.portada__division::before,
+.portada__division::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--oro-400));
+}
+
+.portada__division::after {
+  background: linear-gradient(90deg, var(--oro-400), transparent);
+}
+
+.portada__division i {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background-color: var(--oro-400);
+  border-radius: 1px;
 }
 
 .portada__eslogan {
@@ -2234,6 +2295,9 @@ p {
   border: 3px solid var(--blanco);
   aspect-ratio: 16 / 9;
   max-height: 460px;
+  /* Con max-height, el navegador encoge el ancho para conservar la proporción;
+     sin este centrado el mapa se queda pegado a la izquierda. */
+  margin-inline: auto;
   background-color: var(--crema-hondo);
 }
 

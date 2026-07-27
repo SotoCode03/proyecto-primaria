@@ -13,12 +13,29 @@ eslogan y menú de navegación funcionando.
 
 ## Estado actual
 Sitio completo y funcionando en local: cinco páginas, galería interactiva,
-video, formulario de contacto con envío por correo. Ver `PLAN.md` para el
-plan que se siguió.
+video, y formulario de contacto **enviando correo de verdad** a
+`prismaprimaria@gmail.com` (verificado de punta a punta el 2026-07-26).
+Ver `PLAN.md` para el plan que se siguió.
 
-Pendiente: generar la contraseña de aplicación de Gmail y ponerla en `.env`
-(`SMTP_APP_PASSWORD`). Sin ella, el formulario valida bien pero responde 503
-con un aviso claro en vez de mandar el correo.
+Pendiente: decidir el deploy temporal para la presentación.
+
+## Correo
+La cuenta `prismaprimaria@gmail.com` tiene verificación en dos pasos y una
+contraseña de aplicación llamada "Sitio Prisma". Esa clave vive SOLO en el
+`.env` (gitignoreado) — nunca en documentos ni en el repositorio.
+
+Para comprobar que el envío sigue funcionando:
+
+```bash
+node scripts/probar-correo.js
+```
+
+Verifica las credenciales contra Gmail y manda un correo de prueba. Detecta
+los errores comunes (clave con espacios, incompleta, o la contraseña normal
+en lugar de la de aplicación).
+
+**Ojo:** cambiar el `.env` NO afecta al servidor que ya está corriendo. Hay
+que reiniciarlo para que tome el valor nuevo.
 
 ## NO va en v1
 - Sin login / panel de administración
