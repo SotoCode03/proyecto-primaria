@@ -17,7 +17,25 @@ video, y formulario de contacto **enviando correo de verdad** a
 `prismaprimaria@gmail.com` (verificado de punta a punta el 2026-07-26).
 Ver `PLAN.md` para el plan que se siguió.
 
-Pendiente: decidir el deploy temporal para la presentación.
+Pendiente: decidir el deploy temporal para la presentación. Revisión visual
+del diseño en curso — el usuario está recorriendo el sitio página por página,
+continúa mañana.
+
+## Cómo levantar el sitio (correrlo TÚ, no que quede atado a la sesión del asistente)
+"Localhost" no es nada que controle el asistente — es simplemente el nombre
+que cualquier computadora usa para referirse a sí misma en la red. Cuando el
+asistente prendía el servidor con sus propias herramientas, el proceso quedaba
+atado a esa sesión de trabajo: si la sesión se reiniciaba, el servidor se
+caía sin aviso (pasó el 2026-07-26). La solución es que el servidor lo prenda
+el usuario en su propia ventana de PowerShell, para que viva mientras esa
+ventana esté abierta, sin depender de nadie más:
+
+```bash
+npm start
+```
+
+Se deja esa ventana abierta mientras se usa el sitio en el navegador
+(`http://localhost:3001`); para apagarlo, `Ctrl+C` en esa misma ventana.
 
 ## Correo
 La cuenta `prismaprimaria@gmail.com` tiene verificación en dos pasos y una
