@@ -125,6 +125,61 @@ Nota de contraste: el oro sobre blanco no alcanza contraste accesible para
 texto chico. Por eso el oro se usa en bordes y decoración, y cuando se
 necesita texto dorado se usa `--oro-700` (`#764A19`).
 
+## Git — guía rápida
+
+**Qué es un commit.** Una fotografía de todo el proyecto en un momento dado,
+con una nota que explica qué cambió. Es como guardar `tesis_v2.docx`, pero
+bien hecho: guarda solo las diferencias, cada versión lleva su explicación, y
+se puede volver a cualquiera de ellas.
+
+Cada commit tiene un identificador único (por ejemplo `90f3cca`) con el que se
+puede regresar exactamente a ese estado.
+
+**Ver la historia del proyecto:**
+
+```bash
+git log --oneline
+```
+
+Con fechas y hora, que es más útil para entender qué pasó cuándo:
+
+```bash
+git log --pretty=format:"%h  %ad  %s" --date=format:"%d/%b %H:%M"
+```
+
+**Guardar los cambios hechos** (esto crea un commit nuevo):
+
+```bash
+git add -A
+git commit -m "describe aquí qué cambiaste"
+```
+
+`git add -A` toma todos los archivos modificados; `git commit -m` los guarda
+con esa nota. La nota importa: dentro de un mes, "arreglos varios" no le dice
+nada a nadie.
+
+**Ver qué archivos cambiaron desde el último commit:**
+
+```bash
+git status
+```
+
+**Regresar un archivo a como estaba en el último commit** (descarta lo que se
+haya hecho después, sin vuelta atrás):
+
+```bash
+git checkout -- ruta/al/archivo
+```
+
+**Por qué importa aquí:** además de la red de seguridad, la historia documenta
+el proceso de desarrollo del proyecto escolar, con fechas — algo que se puede
+mostrar si el profesor pregunta cómo se construyó.
+
+**Riesgo abierto:** toda la historia vive SOLO en la carpeta `.git` de esta
+computadora. No hay copia en internet ni en otro disco. Si se pierde la
+máquina, se pierde el proyecto completo y su historia. Pendiente: respaldo
+(repositorio privado en GitHub, o copia periódica a USB/nube).
+
 ## Deploy
 - Destino: **local únicamente por ahora**. El usuario decidirá después cómo
   publicarlo (probablemente vía skill de deploy) solo para la presentación del
