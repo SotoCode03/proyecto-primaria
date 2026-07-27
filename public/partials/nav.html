@@ -1,0 +1,44 @@
+<!-- Menú compartido por las cinco páginas. Se edita SOLO aquí. -->
+<nav class="nav" aria-label="Navegación principal">
+  <div class="nav__interior">
+    <a class="nav__marca" href="/index.html">
+      <img
+        class="nav__escudo"
+        src="/img/escudo.webp"
+        alt="Escudo de Prisma, Escuela de Talentos Múltiples"
+        width="46"
+        height="57"
+      />
+      <span>
+        <span class="nav__nombre">PRISMA</span>
+        <span class="nav__lema">Escuela de Talentos Múltiples</span>
+      </span>
+    </a>
+
+    <button
+      class="nav__hamburguesa"
+      type="button"
+      aria-expanded="false"
+      aria-controls="nav-enlaces"
+      aria-label="Abrir el menú"
+    >
+      <span></span>
+    </button>
+
+    <ul class="nav__enlaces" id="nav-enlaces">
+      <li><a class="nav__enlace" href="/index.html" data-pagina="index.html">Inicio</a></li>
+      <li><a class="nav__enlace" href="/nosotros.html" data-pagina="nosotros.html">Nosotros</a></li>
+      <li>
+        <a class="nav__enlace" href="/oferta-educativa.html" data-pagina="oferta-educativa.html"
+          >Oferta educativa</a
+        >
+      </li>
+      <li><a class="nav__enlace" href="/galeria.html" data-pagina="galeria.html">Galería</a></li>
+      <li><a class="nav__enlace" href="/contacto.html" data-pagina="contacto.html">Contacto</a></li>
+      <li>
+        <a class="boton boton--principal nav__cta" href="/contacto.html#formulario">Agenda tu visita</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+<hr class="espectro-banda" />

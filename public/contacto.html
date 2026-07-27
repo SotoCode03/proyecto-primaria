@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacto — Prisma, Escuela de Talentos Múltiples</title>
+    <meta
+      name="description"
+      content="Teléfonos, ubicación y formulario de contacto de Prisma, Escuela de Talentos Múltiples. Agenda una visita o solicita informes de inscripción."
+    />
+    <link rel="icon" type="image/png" href="/img/favicon.png" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div id="ranura-nav"></div>
+
+    <header class="cabecera-pagina">
+      <div class="contenedor">
+        <p class="cabecera-pagina__antetitulo">Estamos para atenderte</p>
+        <h1>Contacto</h1>
+        <p class="cabecera-pagina__texto">
+          Escríbenos, llámanos o visítanos. Respondemos los mensajes del formulario en un plazo
+          máximo de dos días hábiles.
+        </p>
+      </div>
+      <hr class="espectro-banda" />
+    </header>
+
+    <main>
+      <!-- ================= Datos de contacto ================= -->
+      <section class="seccion seccion--crema">
+        <div class="contenedor">
+          <div class="datos">
+            <article class="dato revelar" style="--color: var(--int-linguistica)">
+              <span class="dato__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path
+                    d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <h3>Teléfonos</h3>
+              <p>
+                Conmutador: <a href="tel:+525540218830">55 4021 8830</a><br />
+                Admisiones: <a href="tel:+525540218831">55 4021 8831</a><br />
+                Dirección: <a href="tel:+525540218832">55 4021 8832</a>
+              </p>
+            </article>
+
+            <article class="dato revelar" style="--color: var(--int-musical)">
+              <span class="dato__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m2 7 10 6 10-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3>Correo electrónico</h3>
+              <p>
+                <a href="mailto:prismaprimaria@gmail.com">prismaprimaria@gmail.com</a><br />
+                Los mensajes del formulario llegan a esta misma cuenta.
+              </p>
+            </article>
+
+            <article class="dato revelar" style="--color: var(--int-naturalista)">
+              <span class="dato__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" stroke-linejoin="round" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <h3>Dirección</h3>
+              <p>
+                Av. Universidad 1502<br />
+                Col. Del Valle Centro<br />
+                Alcaldía Benito Juárez, C.P. 03100<br />
+                Ciudad de México
+              </p>
+            </article>
+
+            <article class="dato revelar" style="--color: var(--int-corporal)">
+              <span class="dato__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 6.8V12l3.4 2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3>Horario de atención</h3>
+              <p>
+                Lunes a viernes<br />
+                8:00 a 18:00 h<br />
+                Sábados de 9:00 a 13:00 h<br />
+                (solo con cita previa)
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Formulario ================= -->
+      <section class="seccion seccion--blanca" id="formulario">
+        <div class="contenedor">
+          <div class="titulo-seccion revelar">
+            <div class="regla-prisma"><span></span></div>
+            <h2>Escríbenos</h2>
+            <p>
+              Cuéntanos qué necesitas y te respondemos por correo. Si prefieres que te llamemos,
+              déjanos tu teléfono.
+            </p>
+          </div>
+
+          <form class="formulario revelar" id="form-contacto" novalidate>
+            <!-- Campo trampa para robots: una persona nunca lo ve ni lo llena. -->
+            <div class="trampa" aria-hidden="true">
+              <label for="sitio-web">No llenes este campo</label>
+              <input type="text" id="sitio-web" name="sitioWeb" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="formulario__rejilla">
+              <div class="campo-form">
+                <label for="nombre">Nombre completo <span class="requerido">*</span></label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  maxlength="120"
+                  autocomplete="name"
+                  required
+                  aria-describedby="error-nombre"
+                />
+                <p class="campo-form__error" id="error-nombre"></p>
+              </div>
+
+              <div class="campo-form">
+                <label for="correo">Correo electrónico <span class="requerido">*</span></label>
+                <input
+                  type="email"
+                  id="correo"
+                  name="correo"
+                  maxlength="160"
+                  autocomplete="email"
+                  required
+                  aria-describedby="error-correo"
+                />
+                <p class="campo-form__error" id="error-correo"></p>
+              </div>
+
+              <div class="campo-form">
+                <label for="telefono">Teléfono <span class="opcional">(opcional)</span></label>
+                <input
+                  type="tel"
+                  id="telefono"
+                  name="telefono"
+                  maxlength="40"
+                  autocomplete="tel"
+                  placeholder="55 1234 5678"
+                  aria-describedby="error-telefono"
+                />
+                <p class="campo-form__error" id="error-telefono"></p>
+              </div>
+
+              <div class="campo-form">
+                <label for="motivo">Motivo del mensaje <span class="requerido">*</span></label>
+                <select id="motivo" name="motivo" required aria-describedby="error-motivo">
+                  <option value="">Elige una opción</option>
+                  <option value="Agendar una visita">Agendar una visita</option>
+                  <option value="Informes de inscripción">Informes de inscripción</option>
+                  <option value="Dudas sobre el plan de estudios">
+                    Dudas sobre el plan de estudios
+                  </option>
+                  <option value="Costos y colegiaturas">Costos y colegiaturas</option>
+                  <option value="Otro">Otro</option>
+                </select>
+                <p class="campo-form__error" id="error-motivo"></p>
+              </div>
+
+              <div class="campo-form">
+                <label for="turno">Turno de interés <span class="opcional">(opcional)</span></label>
+                <select id="turno" name="turno">
+                  <option value="">Sin preferencia</option>
+                  <option value="Matutino">Matutino (7:30 a 13:30 h)</option>
+                  <option value="Vespertino">Vespertino (13:30 a 19:30 h)</option>
+                  <option value="Aún no lo decido">Aún no lo decido</option>
+                </select>
+              </div>
+
+              <div class="campo-form">
+                <label for="grado">Grado de interés <span class="opcional">(opcional)</span></label>
+                <select id="grado" name="grado">
+                  <option value="">Sin especificar</option>
+                  <option value="1.er grado">1.er grado</option>
+                  <option value="2.° grado">2.° grado</option>
+                  <option value="3.er grado">3.er grado</option>
+                  <option value="4.° grado">4.° grado</option>
+                  <option value="5.° grado">5.° grado</option>
+                  <option value="6.° grado">6.° grado</option>
+                </select>
+              </div>
+
+              <div class="campo-form campo-form--ancho">
+                <label for="mensaje">Mensaje <span class="requerido">*</span></label>
+                <textarea
+                  id="mensaje"
+                  name="mensaje"
+                  rows="6"
+                  maxlength="4000"
+                  required
+                  placeholder="Cuéntanos qué te gustaría saber sobre la escuela."
+                  aria-describedby="error-mensaje contador-mensaje"
+                ></textarea>
+                <div class="campo-form__pie">
+                  <p class="campo-form__error" id="error-mensaje"></p>
+                  <span class="campo-form__contador" id="contador-mensaje">0 / 4000</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="formulario__acciones">
+              <button class="boton boton--principal" type="submit" id="boton-enviar">
+                Enviar mensaje
+              </button>
+              <p class="formulario__nota">
+                Los campos marcados con <span class="requerido">*</span> son obligatorios.
+              </p>
+            </div>
+
+            <p class="formulario__aviso" id="aviso-formulario" role="status" hidden></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= Ubicación ================= -->
+      <section class="seccion seccion--hondo">
+        <div class="contenedor">
+          <div class="titulo-seccion revelar">
+            <div class="regla-prisma"><span></span></div>
+            <h2>Visítanos</h2>
+            <p>
+              Estamos en la colonia Del Valle Centro, a unas cuadras del Metro Zapata y con varias
+              rutas de transporte público sobre Av. Universidad.
+            </p>
+          </div>
+
+          <div class="mapa revelar">
+            <iframe
+              title="Ubicación de Prisma, Escuela de Talentos Múltiples, en la colonia Del Valle Centro"
+              src="https://maps.google.com/maps?q=19.3665,-99.1635&z=16&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="mapa__pie revelar">
+            <p>
+              <strong>Av. Universidad 1502, Col. Del Valle Centro</strong>, Alcaldía Benito Juárez,
+              C.P. 03100, Ciudad de México.
+            </p>
+            <p class="mapa__nota">
+              La ubicación es ilustrativa: forma parte de un proyecto escolar y no corresponde a una
+              escuela real.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="ranura-pie"></div>
+    <script src="/js/partials.js"></script>
+    <script src="/js/contacto.js"></script>
+  </body>
+</html>

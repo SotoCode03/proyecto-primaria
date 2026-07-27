@@ -8,13 +8,17 @@ Pedagogía.
 
 · Usuario: el sinodal/profesor que evalúa el proyecto (y, en el rol imaginado,
 padres de familia visitando el sitio).
-· Primera luz: portada cargando en `http://localhost:3000` con logo, nombre,
+· Primera luz: portada cargando en `http://localhost:3001` con logo, nombre,
 eslogan y menú de navegación funcionando.
 
 ## Estado actual
-Solo arranque técnico (estructura, git, dependencias, servidor "hola"). El
-contenido real del sitio (secciones, galería, oferta educativa, formulario) se
-diseña con `/plan` antes de escribirse — todavía no existe.
+Sitio completo y funcionando en local: cinco páginas, galería interactiva,
+video, formulario de contacto con envío por correo. Ver `PLAN.md` para el
+plan que se siguió.
+
+Pendiente: generar la contraseña de aplicación de Gmail y ponerla en `.env`
+(`SMTP_APP_PASSWORD`). Sin ella, el formulario valida bien pero responde 503
+con un aviso claro en vez de mandar el correo.
 
 ## NO va en v1
 - Sin login / panel de administración
@@ -24,17 +28,45 @@ diseña con `/plan` antes de escribirse — todavía no existe.
 - Sin CMS editable (el contenido va fijo en HTML)
 
 ## Comandos
-- `npm start` — servidor en http://localhost:3000
+- `npm start` — servidor en http://localhost:3001 (puerto fijado en `.env`,
+  distinto del 3000 de `mi-pagina-web`/sotocode para poder correr ambos a la vez)
 - `npm run dev` — con --watch (recarga al guardar)
 - `npm test` — tests (node --test)
+- Preview del navegador: `.claude/launch.json` (raíz) tiene la entrada
+  `proyecto-primaria` apuntando a este puerto
 
-## Estructura (por ahora)
-- `server.js` — entry Express, solo "hola" de verificación UTF-8
-- `multimedia/` — material fuente entregado por el usuario:
-  - `prisma_v1_escudo.png` — logo/escudo institucional
-  - `catalogo/` — 10 fotos institucionales (01 a 10)
-  - `video_promocional_prisma_v4.mp4` — video institucional
-- `public/`, `routes/`, `lib/` — se crean cuando se implemente el sitio real (post /plan)
+## Estructura
+- `server.js` — entry Express: monta `/api` y sirve `public/` como estático
+- `routes/contacto.js` — `POST /api/contacto`
+- `lib/validate.js` — validación del formulario (la que cuenta, la del servidor)
+- `lib/mailer.js` — armado y envío del correo con nodemailer
+- `scripts/optimizar-imagenes.js` — genera `public/img/` desde `multimedia/`
+- `public/` — el sitio:
+  - `index.html`, `nosotros.html`, `oferta-educativa.html`, `galeria.html`, `contacto.html`
+  - `partials/nav.html` y `partials/footer.html` — menú y pie, **se editan solo ahí**
+  - `css/styles.css` — hoja única de las cinco páginas
+  - `js/partials.js` (inyecta menú y pie), `js/galeria.js` (carrusel),
+    `js/oferta.js` (pestañas de grados), `js/contacto.js` (formulario)
+  - `img/`, `video/` — material ya optimizado para web
+- `multimedia/` — material fuente original, NO se sirve al navegador:
+  - `prisma_v1_escudo.png` — logo/escudo institucional (2.9 MB)
+  - `catalogo/` — 10 fotos institucionales (4.6 a 6.3 MB cada una)
+  - `video_promocional_prisma_v4.mp4` — video institucional (19.5 MB)
+
+## Cómo regenerar el material optimizado
+Las fotos crudas pesan demasiado para la web; `public/img/` y `public/video/`
+salen de ahí. Para rehacerlos:
+
+```bash
+node scripts/optimizar-imagenes.js
+```
+
+El video se comprimió una sola vez con ffmpeg (19.5 MB → 10.8 MB):
+
+```bash
+ffmpeg -i multimedia/video_promocional_prisma_v4.mp4 -c:v libx264 -crf 26 -preset slow \
+  -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k public/video/prisma-institucional.mp4
+```
 
 ## Decisiones y porqués
 - Frontend: HTML/CSS/JS vanilla — sin build, se sirve estático
@@ -46,6 +78,35 @@ diseña con `/plan` antes de escribirse — todavía no existe.
 - Curricula de oferta educativa: Plan SEP adaptado + enfoque de Inteligencias
   Múltiples de Gardner
 - Turnos: mismos 6 grados (1° a 6°) en matutino y vespertino
+- Identidad de git: configurada **solo local a este repo** (no global) como
+  `Prisma <prismaprimaria@gmail.com>` — es únicamente la etiqueta de autor de
+  los commits, no tiene relación con el envío real de correos
+## Paleta — de dónde salió cada color
+Los colores NO se inventaron: se muestrearon con sharp de los archivos reales
+y viven como variables al inicio de `public/css/styles.css`.
+
+| Color | Valor | Origen |
+|---|---|---|
+| Vino de marca | `#62161C` | texto "PRISMA" del logo |
+| Vino del escudo | `#481215` | campo dominante del escudo |
+| Oro | `#C99646` | bordes y laureles del escudo |
+| Oro claro / profundo | `#D8A856` / `#764A19` | degradado del escudo y subtítulo |
+| Azul marino | `#1B2333` | **uniformes** de las fotos y el video |
+| Ámbar del espectro | `#E5AA1C` | arcoíris que proyecta el prisma del escudo |
+
+El azul marino que pediste sí existe en el material (los uniformes), aunque no
+esté en el escudo: se usa como neutro profundo del pie de página y de las
+secciones oscuras.
+
+Las ocho inteligencias tienen un color cada una, formando un barrido de
+espectro (rojo → magenta) anclado en el ámbar real del logo. Ese degradado
+(`--espectro`) es el motivo visual que se repite en todo el sitio: la banda
+bajo el menú, el subrayado de los enlaces, la línea del tiempo y la barra de
+avance de la galería.
+
+Nota de contraste: el oro sobre blanco no alcanza contraste accesible para
+texto chico. Por eso el oro se usa en bordes y decoración, y cuando se
+necesita texto dorado se usa `--oro-700` (`#764A19`).
 
 ## Deploy
 - Destino: **local únicamente por ahora**. El usuario decidirá después cómo

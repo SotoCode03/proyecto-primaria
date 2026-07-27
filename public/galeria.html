@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galería y video — Prisma, Escuela de Talentos Múltiples</title>
+    <meta
+      name="description"
+      content="Recorre las instalaciones de Prisma: biblioteca, laboratorio, salón de música, taller de arte, áreas deportivas y jardines. Incluye video institucional."
+    />
+    <link rel="icon" type="image/png" href="/img/favicon.png" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div id="ranura-nav"></div>
+
+    <header class="cabecera-pagina">
+      <div class="contenedor">
+        <p class="cabecera-pagina__antetitulo">Instalaciones y multimedia</p>
+        <h1>Galería</h1>
+        <p class="cabecera-pagina__texto">
+          Diez espacios donde ocurre la vida diaria de la escuela. Cada uno está pensado para que
+          una forma distinta de inteligencia tenga dónde desplegarse.
+        </p>
+      </div>
+      <hr class="espectro-banda" />
+    </header>
+
+    <main>
+      <!-- ================= Carrusel ================= -->
+      <section class="seccion seccion--crema">
+        <div class="contenedor">
+          <div class="galeria">
+            <div class="galeria__escenario">
+              <div class="galeria__marco" id="galeria-marco">
+                <!-- Lo llena js/galeria.js -->
+              </div>
+
+              <button class="galeria__flecha galeria__flecha--anterior" type="button" aria-label="Foto anterior">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M15 5 8 12l7 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button class="galeria__flecha galeria__flecha--siguiente" type="button" aria-label="Foto siguiente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <span class="galeria__contador" id="galeria-contador">1 / 10</span>
+
+              <div class="galeria__barra" aria-hidden="true">
+                <span class="galeria__barra-relleno" id="galeria-barra"></span>
+              </div>
+            </div>
+
+            <div class="galeria__info" id="galeria-info" aria-live="polite">
+              <!-- Lo llena js/galeria.js -->
+            </div>
+
+            <div class="galeria__miniaturas" id="galeria-miniaturas" role="tablist" aria-label="Miniaturas de la galería">
+              <!-- Lo llena js/galeria.js -->
+            </div>
+          </div>
+
+          <p class="galeria__ayuda">
+            Usa las flechas del teclado, desliza con el dedo o toca una miniatura. Haz clic en la
+            foto para verla en grande.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= Video institucional ================= -->
+      <section class="seccion seccion--marino">
+        <div class="contenedor">
+          <div class="titulo-seccion revelar">
+            <h2>Video institucional</h2>
+            <p style="color: #c3cad6">
+              Un recorrido de un minuto por la escuela, sus espacios y su forma de trabajo.
+            </p>
+          </div>
+
+          <div class="video-caja revelar">
+            <video
+              controls
+              preload="none"
+              poster="/video/poster.webp"
+              width="1280"
+              height="720"
+              playsinline
+            >
+              <source src="/video/prisma-institucional.mp4" type="video/mp4" />
+              Tu navegador no puede reproducir este video. Puedes
+              <a href="/video/prisma-institucional.mp4">descargarlo directamente</a>.
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Llamado ================= -->
+      <section class="llamado">
+        <div class="contenedor llamado__interior revelar">
+          <h2>Las fotos ayudan, la visita convence</h2>
+          <p>
+            Agenda un recorrido guiado y conoce cada uno de estos espacios en persona, con el equipo
+            directivo respondiendo tus preguntas.
+          </p>
+          <div class="portada__acciones">
+            <a class="boton boton--principal" href="/contacto.html#formulario">Agenda tu visita</a>
+            <a class="boton boton--linea" href="/oferta-educativa.html">Ver la oferta educativa</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Vista ampliada de la foto -->
+    <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+      <button class="visor__cerrar" type="button" aria-label="Cerrar la vista ampliada">&times;</button>
+      <img class="visor__imagen" id="visor-imagen" src="" alt="" />
+      <p class="visor__pie" id="visor-pie"></p>
+    </div>
+
+    <div id="ranura-pie"></div>
+    <script src="/js/partials.js"></script>
+    <script src="/js/galeria.js"></script>
+  </body>
+</html>

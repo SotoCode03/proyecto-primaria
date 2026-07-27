@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prisma — Escuela de Talentos Múltiples</title>
+    <meta
+      name="description"
+      content="Prisma, Escuela de Talentos Múltiples: primaria inspirada en la teoría de las Inteligencias Múltiples de Howard Gardner. Turnos matutino y vespertino."
+    />
+    <link rel="icon" type="image/png" href="/img/favicon.png" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div id="ranura-nav"></div>
+
+    <!-- ================= Portada ================= -->
+    <header class="portada">
+      <div class="portada__luz" aria-hidden="true"></div>
+      <div class="portada__rayos" aria-hidden="true"></div>
+
+      <div class="contenedor portada__interior">
+        <img
+          class="portada__logo"
+          src="/img/logo-completo.webp"
+          alt="Prisma, Escuela de Talentos Múltiples"
+          width="380"
+          height="527"
+        />
+
+        <p class="portada__antetitulo">Educación primaria · Turnos matutino y vespertino</p>
+        <h1 class="portada__titulo">Descubre tu color</h1>
+        <p class="portada__eslogan">
+          «Cada niño es un prisma que descompone la luz en diferentes colores.»
+        </p>
+        <p class="portada__texto">
+          No existe una sola forma de ser inteligente. En Prisma acompañamos a cada estudiante para
+          que encuentre, cultive y proyecte sus talentos propios.
+        </p>
+
+        <div class="portada__acciones">
+          <a class="boton boton--oro" href="/oferta-educativa.html">Conoce la oferta educativa</a>
+          <a class="boton boton--claro" href="/contacto.html#formulario">Agenda una visita</a>
+        </div>
+      </div>
+
+      <hr class="espectro-banda" />
+    </header>
+
+    <main>
+      <!-- ================= Las ocho inteligencias ================= -->
+      <section class="seccion seccion--crema">
+        <div class="contenedor">
+          <div class="titulo-seccion revelar">
+            <div class="regla-prisma"><span></span></div>
+            <h2>Ocho maneras de ser inteligente</h2>
+            <p>
+              Howard Gardner demostró que la inteligencia no es una sola capacidad medible con un
+              número. Nuestro plan de estudios abre un espacio para cada una de ellas.
+            </p>
+          </div>
+
+          <ul class="inteligencias">
+            <li class="inteligencia revelar" style="--color: var(--int-linguistica)">
+              <span class="inteligencia__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M4 5a2 2 0 0 1 2-2h5v16H6a2 2 0 0 0-2 2V5z" />
+                  <path d="M20 5a2 2 0 0 0-2-2h-5v16h5a2 2 0 0 1 2 2V5z" />
+                </svg>
+              </span>
+              <h3>Lingüística</h3>
+              <p>La palabra que nombra el mundo: leer, escribir, narrar y convencer.</p>
+            </li>
+
+            <li class="inteligencia revelar" style="--color: var(--int-logica)">
+              <span class="inteligencia__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M3 12h3l3 7 5-16h9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3>Lógico-matemática</h3>
+              <p>El razonamiento que ordena: contar, medir, deducir y resolver problemas.</p>
+            </li>
+
+            <li class="inteligencia revelar" style="--color: var(--int-musical)">
+              <span class="inteligencia__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="7" cy="18" r="3" />
+                  <circle cx="18" cy="15" r="3" />
+                  <path d="M10 18V5l11-2v13" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3>Musical</h3>
+              <p>El oído que descubre el ritmo, la melodía y el silencio que las sostiene.</p>
+            </li>
+
+            <li class="inteligencia revelar" style="--color: var(--int-naturalista)">
+              <span class="inteligencia__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path
+                    d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Naturalista</h3>
+              <p>La mirada curiosa que observa, compara y cuida lo vivo.</p>
+            </li>
+
+            <li class="inteligencia revelar" style="--color: var(--int-espacial)">
+              <span class="inteligencia__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 2 3 7v10l9 5 9-5V7l-9-5z" stroke-linejoin="round" />
+                  <path d="M3 7l9 5 9-5M12 22V12" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3>Espacial</h3>
+              <p>La imaginación que dibuja, construye y gira las formas en la mente.</p>
+            </li>
+
+            <li class="inteligencia revelar" style="--color: var(--int-corporal)">
+              <span class="inteligencia__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="14" cy="4.5" r="2.2" />
+                  <path
+                    d="M15.5 21 13 15l-3-2 1-5 4 2 3 1M10 13l-3 2-2 5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <h3>Corporal-cinestésica</h3>
+              <p>El cuerpo que piensa: deporte, danza, teatro y trabajo con las manos.</p>
+            </li>
+
+            <li class="inteligencia revelar" style="--color: var(--int-interpersonal)">
+              <span class="inteligencia__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="9" cy="8" r="3.2" />
+                  <path d="M3 20a6 6 0 0 1 12 0" stroke-linecap="round" />
+                  <path d="M16.5 6.2a3 3 0 0 1 0 5.6M18 20a6 6 0 0 0-2.6-4.9" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Interpersonal</h3>
+              <p>La empatía que escucha, acuerda y construye con las demás personas.</p>
+            </li>
+
+            <li class="inteligencia revelar" style="--color: var(--int-intrapersonal)">
+              <span class="inteligencia__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="12" cy="12" r="9" />
+                  <path
+                    d="M12 17s-3.6-2.2-3.6-4.6A2.1 2.1 0 0 1 12 10.7a2.1 2.1 0 0 1 3.6 1.7c0 2.4-3.6 4.6-3.6 4.6z"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <h3>Intrapersonal</h3>
+              <p>El conocimiento de uno mismo: emociones, límites y metas propias.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= Por qué Prisma ================= -->
+      <section class="seccion seccion--blanca">
+        <div class="contenedor">
+          <div class="titulo-seccion revelar">
+            <div class="regla-prisma"><span></span></div>
+            <h2>Por qué elegir Prisma</h2>
+            <p>
+              Un plan de estudios que cumple con la Secretaría de Educación Pública y, sobre él, una
+              forma distinta de mirar a cada estudiante.
+            </p>
+          </div>
+
+          <div class="pilares">
+            <article class="pilar revelar">
+              <span class="pilar__numero">01</span>
+              <h3>Perfil de talentos</h3>
+              <p>
+                Cada estudiante construye, junto con su maestra o maestro, un perfil que registra sus
+                fortalezas y las áreas donde necesita acompañamiento.
+              </p>
+            </article>
+
+            <article class="pilar revelar">
+              <span class="pilar__numero">02</span>
+              <h3>Grupos pequeños</h3>
+              <p>
+                Un máximo de 25 estudiantes por grupo permite conocer a cada niña y a cada niño por su
+                nombre, su ritmo y su historia.
+              </p>
+            </article>
+
+            <article class="pilar revelar">
+              <span class="pilar__numero">03</span>
+              <h3>Talleres por la tarde</h3>
+              <p>
+                Música, arte, huerto, robótica, teatro y deporte: espacios donde las inteligencias que
+                el salón no siempre alcanza salen a la luz.
+              </p>
+            </article>
+
+            <article class="pilar revelar">
+              <span class="pilar__numero">04</span>
+              <h3>Evaluación que describe</h3>
+              <p>
+                Además de la calificación oficial, cada periodo entregamos un informe que describe
+                avances concretos y propone metas alcanzables.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Turnos ================= -->
+      <section class="seccion seccion--marino">
+        <div class="contenedor">
+          <div class="titulo-seccion revelar">
+            <h2>Dos turnos, la misma propuesta</h2>
+            <p style="color: #c3cad6">
+              Los seis grados de primaria están disponibles en ambos turnos, con el mismo plan de
+              estudios y el mismo equipo docente de base.
+            </p>
+          </div>
+
+          <div class="turnos">
+            <article class="turno revelar">
+              <h3>Turno matutino</h3>
+              <p class="turno__horario">7:30 a 13:30 h</p>
+              <ul class="turno__lista">
+                <li>1.° a 6.° de primaria</li>
+                <li>Clases del plan oficial por la mañana</li>
+                <li>Taller de talentos de 12:30 a 13:30 h</li>
+                <li>Servicio de desayuno opcional</li>
+              </ul>
+            </article>
+
+            <article class="turno revelar">
+              <h3>Turno vespertino</h3>
+              <p class="turno__horario">13:30 a 19:30 h</p>
+              <ul class="turno__lista">
+                <li>1.° a 6.° de primaria</li>
+                <li>Clases del plan oficial por la tarde</li>
+                <li>Taller de talentos de 18:30 a 19:30 h</li>
+                <li>Servicio de comida opcional</li>
+              </ul>
+            </article>
+          </div>
+
+          <p style="text-align: center; margin-top: 2.4rem">
+            <a class="boton boton--oro" href="/oferta-educativa.html">Ver materias y horarios</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= Vistazo a la escuela ================= -->
+      <section class="seccion seccion--crema">
+        <div class="contenedor">
+          <div class="titulo-seccion revelar">
+            <div class="regla-prisma"><span></span></div>
+            <h2>Así se vive en Prisma</h2>
+            <p>Espacios pensados para que cada talento tenga dónde ocurrir.</p>
+          </div>
+
+          <div class="tira-fotos revelar">
+            <a href="/galeria.html" class="tira-fotos__item">
+              <img src="/img/galeria/mini/01_biblioteca.webp" alt="Biblioteca escolar" loading="lazy" />
+              <span>Biblioteca</span>
+            </a>
+            <a href="/galeria.html" class="tira-fotos__item">
+              <img
+                src="/img/galeria/mini/02_laboratorio.webp"
+                alt="Laboratorio de ciencias"
+                loading="lazy"
+              />
+              <span>Laboratorio</span>
+            </a>
+            <a href="/galeria.html" class="tira-fotos__item">
+              <img src="/img/galeria/mini/06_salon_musica.webp" alt="Salón de música" loading="lazy" />
+              <span>Salón de música</span>
+            </a>
+            <a href="/galeria.html" class="tira-fotos__item">
+              <img src="/img/galeria/mini/07_taller_arte.webp" alt="Taller de arte" loading="lazy" />
+              <span>Taller de arte</span>
+            </a>
+            <a href="/galeria.html" class="tira-fotos__item">
+              <img
+                src="/img/galeria/mini/04_area_deportiva.webp"
+                alt="Área deportiva"
+                loading="lazy"
+              />
+              <span>Área deportiva</span>
+            </a>
+            <a href="/galeria.html" class="tira-fotos__item">
+              <img src="/img/galeria/mini/05_jardines.webp" alt="Jardines de la escuela" loading="lazy" />
+              <span>Jardines</span>
+            </a>
+          </div>
+
+          <p style="text-align: center; margin-top: 2.2rem">
+            <a class="boton boton--linea" href="/galeria.html">Ver la galería completa y el video</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= Llamado final ================= -->
+      <section class="llamado">
+        <div class="contenedor llamado__interior revelar">
+          <h2>Te invitamos a conocernos</h2>
+          <p>
+            Agenda una visita guiada y recorre las instalaciones con el equipo directivo. También
+            puedes escribirnos para resolver cualquier duda sobre el proceso de inscripción.
+          </p>
+          <div class="portada__acciones">
+            <a class="boton boton--principal" href="/contacto.html#formulario">Agenda tu visita</a>
+            <a class="boton boton--linea" href="/nosotros.html">Conoce nuestra historia</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="ranura-pie"></div>
+    <script src="/js/partials.js"></script>
+  </body>
+</html>
